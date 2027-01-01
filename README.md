@@ -11,6 +11,8 @@
 
 An autonomous multi-agent research system powered by Claude. Ask a question — a Planner decomposes it into 3 subtasks, three Researcher agents run in parallel via LangGraph, and a Writer synthesizes the findings into a structured report.
 
+> **Prototype limitation:** the Researcher agents currently synthesize model responses; they do not browse the web or retrieve external sources. Reports have no source citations and must be fact-checked before use.
+
 ## 🏗️ Architecture
 
 ```

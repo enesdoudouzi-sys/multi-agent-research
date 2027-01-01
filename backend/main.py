@@ -1,10 +1,14 @@
 """FastAPI backend for the Multi-Agent Research System."""
 
+import logging
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from graph.research_graph import graph
 from models import ResearchRequest, ResearchResponse
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Multi-Agent Research System",
@@ -38,5 +42,6 @@ def run_research(request: ResearchRequest):
             subtasks=result["subtasks"],
             report=result["report"],
         )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Research run failed")
+        raise HTTPException(status_code=502, detail="Research could not be completed. Please try again.") from None
